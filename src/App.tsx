@@ -18,6 +18,7 @@ const AdminCrm = lazy(() => import('./pages/AdminCrm').then((m) => ({ default: m
 const Walkthrough = lazy(() => import('./pages/Walkthrough').then((m) => ({ default: m.Walkthrough })));
 const TestDay = lazy(() => import('./pages/TestDay').then((m) => ({ default: m.TestDay })));
 const FounderDemo = lazy(() => import('./pages/FounderDemo').then((m) => ({ default: m.FounderDemo })));
+const WalkoutPoll = lazy(() => import('./pages/WalkoutPoll'));
 
 // Quiet placeholder while a lazy route loads (keeps the footer from jumping up).
 const RouteFallback = () => <div className="min-h-[60vh]" aria-busy="true" />;
@@ -47,6 +48,8 @@ function App() {
           <Route path="/admin/testday/*" element={<TestDay />} />
           <Route path="/walkthrough" element={<Walkthrough />} />
           <Route path="/founder-demo" element={<FounderDemo />} />
+          <Route path="/walkout" element={<WalkoutPoll />} />
+          <Route path="/admin/walkout" element={<WalkoutPoll manage />} />
 
           {/* Site routes — wrapped in MainLayout (Header + Footer) */}
           <Route element={<MainLayoutShell />}>

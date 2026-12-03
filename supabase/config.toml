@@ -169,3 +169,6 @@ verify_jwt = false
 
 [functions.track-event]
 verify_jwt = false
+
+[functions.walkout-poll]
+verify_jwt = false

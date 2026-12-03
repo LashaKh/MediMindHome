@@ -182,6 +182,12 @@
   [headers.values]
     Cache-Control = "no-store, must-revalidate"
 
+# ─── Link-only walkout vote ───
+[[headers]]
+  for = "/walkout"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # ─── Founder demo page (hidden, link-only) — never indexed ───
 [[headers]]
   for = "/founder-demo"

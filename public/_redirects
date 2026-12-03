@@ -10,6 +10,7 @@
 /partner.js               /partner.js             200
 /long.html                /long.html              200
 /r3.html                  /r3.html                200
+/happy-birthday-lis.html  /happy-birthday-lis.html 200
 
 # Static deck assets (logos, screenshots, team photos)
 /deck-assets/*            /deck-assets/:splat     200

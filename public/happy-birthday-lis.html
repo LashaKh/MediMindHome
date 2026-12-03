@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Lis's Happy Jar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;600&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Layout: a glass jar of folded paper notes beside the one note she is reading; the jar empties into a cake. Single look by choice. */
+:root {
+  /* MediMind platform palette: navy #1a365d, blue #2b6cb0, accent #3182ce, light #bee3f8 */
+  --bg: #eef6fd;
+  --bg-deep: #bee3f8;
+  --ink: #1a365d;
+  --muted: #4a6283;
+  --lid: #2b6cb0;
+  --glass: rgba(255, 255, 255, .55);
+  --n1: #bee3f8;
+  --n2: #90cdf4;
+  --n3: #c4b5fd;
+  --n4: #a5f3fc;
+  --n5: #ffffff;
+  --paper: #ffffff;
+  --flame: #fbbf24;
+  --brand: linear-gradient(135deg, #1a365d 0%, #2b6cb0 50%, #3182ce 100%);
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat", "Bradley Hand", "Comic Sans MS", cursive;
+  color-scheme: light;
+}
+body {
+  background: var(--bg);
+  background-image: radial-gradient(circle at 85% 10%, var(--paper) 0, transparent 40%), radial-gradient(circle at 0% 100%, var(--bg-deep) 0, transparent 55%);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+header { display: flex; flex-direction: column; gap: 10px; }
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(44px, 10vw, 92px);
+  line-height: .95;
+  letter-spacing: -.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 span { background: var(--brand); color: var(--paper); border-radius: 8px; padding: 0 .14em; display: inline-block; transform: rotate(-2deg); }
+header p { margin: 0; max-width: 46ch; color: var(--muted); }
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 32px;
+  align-items: center;
+}
+.jar-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+/* the jar */
+.jar {
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center;
+  font: inherit; color: inherit;
+}
+.jar:focus-visible, .candle:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 12px; }
+.jar .lid { width: 190px; height: 34px; background: var(--lid); border-radius: 10px 10px 4px 4px; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .15); }
+.jar .neck { width: 166px; height: 16px; background: var(--glass); border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); }
+.jar .glass {
+  position: relative;
+  width: min(260px, 72vw);
+  height: 300px;
+  background: var(--glass);
+  border: 4px solid var(--ink);
+  border-radius: 34px 34px 44px 44px;
+  overflow: hidden;
+  box-shadow: inset 18px 0 0 rgba(255, 255, 255, .5);
+}
+.jar .tag {
+  position: absolute; top: 34px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 6px;
+  font-family: var(--hand); font-size: 26px; line-height: 1; padding: 6px 14px; white-space: nowrap; z-index: 2;
+}
+.fold {
+  position: absolute; width: 64px; height: 42px; border-radius: 4px;
+  box-shadow: inset 0 -14px 0 rgba(0, 0, 0, .08), 0 2px 0 rgba(18, 51, 43, .25);
+}
+.jar.shake .glass { animation: shake .4s ease-in-out; }
+@keyframes shake { 20% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } 80% { transform: rotate(-2deg); } }
+.jar[disabled] { cursor: default; opacity: .75; }
+.count { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* the open note */
+.note {
+  background: var(--n1);
+  min-height: 260px;
+  padding: clamp(22px, 5vw, 40px);
+  border-radius: 4px;
+  box-shadow: 8px 10px 0 rgba(18, 51, 43, .18);
+  transform: rotate(1.5deg);
+  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  position: relative;
+}
+.note::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 26px;
+  transform: translateX(-50%) rotate(-3deg); background: rgba(255, 255, 255, .6); border: 1px solid rgba(18, 51, 43, .12);
+}
+.note p { margin: 0; font-family: var(--hand); font-weight: 700; font-size: clamp(30px, 5.4vw, 42px); line-height: 1.08; text-wrap: balance; }
+.note small { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; opacity: .7; }
+.note.pop { animation: pop .45s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes pop { from { transform: translateY(40px) rotate(-8deg) scale(.6); opacity: 0; } to { transform: rotate(1.5deg); opacity: 1; } }
+
+/* cake */
+.finale { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; border-top: 2px dashed var(--muted); padding-top: 28px; }
+.finale h2 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 6vw, 52px); line-height: 1; margin: 0; text-wrap: balance; }
+.finale p { margin: 0; color: var(--muted); max-width: 40ch; }
+.cake { display: flex; flex-direction: column; align-items: center; }
+.candles { display: flex; gap: clamp(14px, 4vw, 28px); align-items: flex-end; }
+.candle { appearance: none; border: 0; background: none; padding: 0 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.candle .flame {
+  width: 16px; height: 24px; background: var(--flame);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  box-shadow: 0 0 16px 5px rgba(255, 184, 107, .9);
+  animation: flick .5s ease-in-out infinite alternate; transform-origin: 50% 100%;
+}
+@keyframes flick { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.12, .92) rotate(3deg); } }
+.candle .stick { width: 12px; height: 44px; border-radius: 3px 3px 0 0; background: repeating-linear-gradient(135deg, var(--lid) 0 6px, var(--paper) 6px 12px); border: 1px solid var(--lid); }
+.candle.out .flame { background: transparent; box-shadow: none; animation: none; }
+.candle.out .flame::after { content: "~"; display: block; color: var(--muted); font-size: 18px; text-align: center; line-height: 24px; }
+.tier { height: 44px; width: min(260px, 66vw); background: var(--n2); border-radius: 8px 8px 0 0; box-shadow: inset 0 10px 0 var(--paper); }
+.tier.two { height: 54px; width: min(340px, 82vw); background: var(--lid); border-radius: 8px; box-shadow: inset 0 10px 0 var(--paper); }
+.sign { font-family: var(--hand); font-weight: 700; font-size: clamp(28px, 5vw, 38px); line-height: 1.1; color: var(--ink); transform: rotate(-1.5deg); }
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+@media (max-width: 680px) {
+  .wrap { padding-block: 16px 40px; gap: 16px; }
+  h1 { font-size: clamp(34px, 10.5vw, 48px); }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .note { order: -1; min-height: 150px; padding: 20px; gap: 8px; }
+  .note p { font-size: 27px; }
+  .jar .lid { width: 150px; height: 26px; }
+  .jar .neck { width: 130px; height: 10px; }
+  .jar .glass { width: 210px; height: 200px; border-radius: 26px 26px 34px 34px; }
+  .jar .tag { top: 8px; font-size: 21px; padding: 4px 10px; }
+  .fold { width: 52px; height: 34px; }
+  .candle { min-width: 44px; padding-top: 10px; }
+  .candles { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .jar.shake .glass, .note.pop, .candle .flame { animation: none; } }
+</style>
+
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <span class="count">From Lasha, MediMind</span>
+    <h1>Happy Birthday, <span>Lis</span></h1>
+    <p>I filled this jar with wishes for your next year.</p>
+  </header>
+
+  <div class="stage">
+    <div class="jar-col">
+      <button class="jar" id="jar" aria-label="Take a note out of the jar">
+        <span class="lid"></span>
+        <span class="neck"></span>
+        <span class="glass" id="glass"><span class="tag">wishes for Lis</span></span>
+      </button>
+      <span class="count" id="count">10 wishes inside</span>
+    </div>
+
+    <div class="note" id="note" aria-live="polite">
+      <small id="noteNum">Note 0 of 10</small>
+      <p id="noteText">Tap the jar. Take one.</p>
+    </div>
+  </div>
+
+  <section class="finale" id="finale" hidden>
+    <h2 id="finaleTitle">The jar is empty. The cake is not.</h2>
+    <p id="finaleText">Tap each candle to blow it out. Make a wish first.</p>
+    <div class="cake">
+      <div class="candles">
+        <button class="candle" id="c1" aria-label="Blow out candle 1"><span class="flame"></span><span class="stick"></span></button>
+        <button class="candle" id="c2" aria-label="Blow out candle 2"><span class="flame"></span><span class="stick"></span></button>
+        <button class="candle" id="c3" aria-label="Blow out candle 3"><span class="flame"></span><span class="stick"></span></button>
+        <button class="candle" id="c4" aria-label="Blow out candle 4"><span class="flame"></span><span class="stick"></span></button>
+        <button class="candle" id="c5" aria-label="Blow out candle 5"><span class="flame"></span><span class="stick"></span></button>
+      </div>
+      <div class="tier"></div>
+      <div class="tier two"></div>
+    </div>
+    <p class="sign" id="sign" hidden>Now knock on the wall. I'm in the next room. Lasha, MediMind</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var notes = [
+    'A year full of travel. Thailand is a good start. But Georgia needs exploration too.',
+    'New and genuine friends. Only the ones who deserve a place in your life.',
+    'May this new journey with 500 go just as you imagine it: interesting, fun and rewarding.',
+    'I told you I think I am a lucky person. I have a feeling you are too. Keep it.',
+    'Thank you in advance for the free feedback. I will need a lot of it in the coming days.',
+    'A life with no drones. Peace, and victory for your free country. Слава Україні!',
+    'Enjoy life, and this moment we live in. It is as good as you make it.',
+    'Good health. And if your heart ever sucks, you can call me. Free service for life.',
+    'Happiness for your family and for everyone you love.',
+    'And a very happy birthday today. The cake is right below.'
+  ];
+  var colors = ['--n1', '--n2', '--n3', '--n4', '--n5'];
+  var glass = document.getElementById('glass');
+  var jar = document.getElementById('jar');
+  var note = document.getElementById('note');
+  var noteText = document.getElementById('noteText');
+  var noteNum = document.getElementById('noteNum');
+  var count = document.getElementById('count');
+  var finale = document.getElementById('finale');
+  var taken = 0;
+
+  var folds = [];
+  for (var i = 0; i < notes.length; i++) {
+    var f = document.createElement('span');
+    f.className = 'fold';
+    var col = i % 3, row = Math.floor(i / 3);
+    f.style.left = (10 + col * 30 + (row % 2) * 6) + '%';
+    f.style.bottom = (8 + row * 34) + 'px';
+    f.style.transform = 'rotate(' + ((i * 37) % 50 - 25) + 'deg)';
+    f.style.background = 'var(' + colors[i % colors.length] + ')';
+    glass.appendChild(f);
+    folds.push(f);
+  }
+
+  jar.addEventListener('click', function () {
+    if (taken >= notes.length) return;
+    var f = folds[folds.length - 1 - taken];
+    var color = colors[(folds.length - 1 - taken) % colors.length];
+    f.remove();
+    noteText.textContent = notes[taken];
+    taken++;
+    noteNum.textContent = 'Note ' + taken + ' of ' + notes.length;
+    note.style.background = 'var(' + color + ')';
+    note.classList.remove('pop');
+    jar.classList.remove('shake');
+    void note.offsetWidth;
+    note.classList.add('pop');
+    jar.classList.add('shake');
+    var left = notes.length - taken;
+    count.textContent = left === 0 ? 'Empty. Look below.' : (left === 1 ? 'One last wish inside' : left + ' wishes inside');
+    if (left === 0) {
+      jar.disabled = true;
+      finale.hidden = false;
+      setTimeout(function () { finale.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 1800);
+    }
+  });
+
+  var candles = Array.prototype.slice.call(document.querySelectorAll('.candle'));
+  var done = false;
+  candles.forEach(function (c) {
+    c.addEventListener('click', function () {
+      c.classList.add('out');
+      c.setAttribute('aria-label', 'Candle is out');
+      if (!done && candles.every(function (x) { return x.classList.contains('out'); })) {
+        done = true;
+        document.getElementById('finaleTitle').textContent = 'Happy Birthday, Lis!';
+        document.getElementById('finaleText').textContent = 'Wish logged. Delivery in 3 to 5 business days.';
+        document.getElementById('sign').hidden = false;
+        confetti();
+      }
+    });
+  });
+
+  function confetti() {
+    var cv = document.getElementById('confetti');
+    var ctx = cv.getContext('2d');
+    var w = cv.width = window.innerWidth;
+    var h = cv.height = window.innerHeight;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cols = ['#1a365d', '#2b6cb0', '#3182ce', '#90cdf4', '#c4b5fd', '#06b6d4'];
+    var n = calm ? 40 : 180;
+    var bits = [];
+    for (var i = 0; i < n; i++) {
+      bits.push({
+        x: Math.random() * w, y: -20 - Math.random() * h * .6,
+        vx: Math.random() * 4 - 2, vy: 2 + Math.random() * 4,
+        s: 6 + Math.random() * 8, r: Math.random() * 6, vr: Math.random() * .3 - .15,
+        c: cols[i % cols.length]
+      });
+    }
+    var frames = 0;
+    (function tick() {
+      ctx.clearRect(0, 0, w, h);
+      bits.forEach(function (b) {
+        b.x += b.vx; b.y += b.vy; b.r += b.vr; b.vy += .03;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.r);
+        ctx.fillStyle = b.c;
+        ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+        ctx.restore();
+      });
+      frames++;
+      if (frames < 420) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, w, h);
+    })();
+  }
+})();
+</script>
+</body>
+</html>

@@ -8,7 +8,6 @@ import { ProductSection } from './Landing/ProductSection';
 import { BrainSection } from './Landing/BrainSection';
 import { ProofSection } from './Landing/ProofSection';
 import { SwitchPlanSection } from './Landing/SwitchPlanSection';
-import { FoundersSection } from './Landing/FoundersSection';
 import { AmbitionWorldSection } from './Landing/AmbitionWorldSection';
 import { ContactSection } from './Landing/ContactSection';
 import { StickyCtaBar } from './ui';
@@ -17,7 +16,7 @@ import { StickyCtaBar } from './ui';
  * MediMind landing, direction v2
  * (marketing/landing-level-up-2026-11-12/09-DIRECTION-V2.md).
  *   Hero → Traction → Belief → Fragments → Anatomy → Product → Brain
- *   → Proof → Switch → Founders → Ambition → Contact
+ *   → Proof → Switch → Ambition → Contact
  *
  * Earlier sections (v1 and the original page) stay in the codebase but are
  * not rendered.
@@ -34,7 +33,6 @@ export const Landing: React.FC = () => {
       <BrainSection />
       <ProofSection />
       <SwitchPlanSection />
-      <FoundersSection />
       <AmbitionWorldSection />
       <ContactSection />
       <StickyCtaBar />

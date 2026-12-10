@@ -15,7 +15,6 @@ export const headerContent = {
     { label: 'The system', id: 'system' },
     { label: 'The product', id: 'product' },
     { label: 'The brain', id: 'brain' },
-    { label: 'Team', id: 'team' },
   ],
   menuOpenLabel: 'Open menu',
   menuCloseLabel: 'Close menu',

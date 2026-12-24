@@ -144,6 +144,26 @@
     Cache-Control = "no-store, must-revalidate"
     X-Robots-Tag  = "noindex, nofollow"
 
+# ─── Innova hospital deck (innova.html, short link /innova) — never cache, never index ───
+[[headers]]
+  for = "/innova.html"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+    X-Robots-Tag  = "noindex, nofollow"
+
+[[headers]]
+  for = "/innova"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+    X-Robots-Tag  = "noindex, nofollow"
+
+# Its own files: short cache, because names are reused when a slide changes.
+[[headers]]
+  for = "/innova-assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+    X-Robots-Tag  = "noindex, nofollow"
+
 # ─── Long-version deck (long.html) — open link, never cache, never index ───
 [[headers]]
   for = "/long.html"

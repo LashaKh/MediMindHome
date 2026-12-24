@@ -1,0 +1,119 @@
+/* Business outcomes lead; the hospital and its connections are illustrative. */
+.reveal .hai-slide { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); background: radial-gradient(ellipse at 50% 58%, #e5f2ff 0, #f6faff 35%, #fff 72%); }
+.reveal .hai-slide .slide-inner { padding: 62px 90px 22px; }
+.reveal .hai-slide .hai-headline,
+body.lang-active-ka .reveal .hai-slide .hai-headline { font-size: 36px !important; line-height: 1.2 !important; letter-spacing: -.026em; margin: 17px 0 21px; max-width: none; }
+.hai-headline em { color: var(--emr-secondary); }
+.hai-stage-label { position: absolute; right: 270px; top: 33px; padding: 5px 10px; border: 1px solid #dce7f2; border-radius: 30px; color: #507493; background: #f5f9fd; font-size: 10px; line-height: 1.4; font-weight: 650; }
+.hai-map { position: relative; display: grid; grid-template-areas: 'revenue hospital resources' 'time hospital care'; grid-template-columns: 1fr .92fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px 36px; flex: 1; min-height: 0; }
+.hai-connections { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hai-route-base, .hai-route-signal { fill: none; stroke: #aecde4; stroke-width: 1.4; }
+.hai-route-signal { stroke: #4c8eb6; stroke-width: 2.2; opacity: 0; transition: opacity 160ms ease; }
+.hai-route.is-active .hai-route-signal { opacity: 1; }
+.hai-route-node { fill: #aac8df; stroke: #fff; stroke-width: 3; transition: fill 160ms ease; }
+.hai-route.is-active .hai-route-node { fill: #4c8eb6; }
+.hai-benefit { --hai-card-radius: 18px; position: relative; z-index: 1; min-width: 0; padding: 20px 21px 17px; border: 1px solid #d2e0ed; border-radius: var(--hai-card-radius); background: linear-gradient(145deg, #fff 50%, #f5f9fd); box-shadow: 0 8px 24px #1a365d08; display: flex; flex-direction: column; }
+.hai-benefit::before { content: ''; position: absolute; inset: -1px; border: 1px solid #8ab2cf; border-radius: inherit; box-shadow: 0 10px 26px #1a365d10; opacity: 0; transition: opacity 160ms ease; pointer-events: none; }
+.hai-benefit.is-selected::before { opacity: 1; }
+.hai-benefit--time { grid-area: time; }
+.hai-benefit--revenue { grid-area: revenue; }
+.hai-benefit--resources { grid-area: resources; }
+.hai-benefit--care { grid-area: care; }
+.reveal .hai-benefit h3,
+body.lang-active-ka .reveal .hai-benefit h3 { font-size: 23px !important; font-weight: 800; line-height: 1.25 !important; letter-spacing: -.02em !important; margin: 0 0 12px !important; color: var(--emr-primary); }
+.reveal .hai-benefit p { color: #43566f; font-size: 14px; line-height: 1.6; margin: 0 0 17px; }
+.reveal .hai-benefit-trigger { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 0; margin: 0; width: 100%; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; line-height: inherit; text-align: left; cursor: pointer; }
+.hai-benefit-trigger::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: var(--hai-card-radius); }
+.hai-benefit-trigger:focus-visible { outline: none; }
+.hai-benefit-trigger:focus-visible::after { outline: 2px solid #2b6cb0; outline-offset: 4px; }
+.hai-benefit-indicator { display: grid; place-items: center; flex: 0 0 25px; height: 25px; margin-top: 2px; border: 1px solid #d4e3ef; border-radius: 50%; color: #527b9c; font-size: 19px; font-weight: 400; line-height: 1; visibility: hidden; transition: transform 160ms var(--ease-out); }
+.hai-benefit-trigger[aria-expanded="true"] .hai-benefit-indicator { transform: rotate(45deg); }
+.hai-interactive .hai-benefit-indicator { visibility: visible; }
+.hai-slide[data-hai-input="keyboard"] .hai-benefit-indicator { transition: none; }
+.hai-department-line { margin-top: auto; padding-top: 12px; border-top: 1px solid #dce7f2; color: #52718f; font-size: 10px; line-height: 1.6; font-weight: 600; }
+.reveal .hai-hospital { grid-area: hospital; position: relative; z-index: 1; margin: 0 -20px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: center; justify-items: center; min-width: 0; min-height: 0; }
+.hai-hospital-kicker { position: absolute; top: calc(50% - 108px); width: 100%; z-index: 1; font-size: 11px; line-height: 1.5; font-weight: 650; color: #507493; text-align: center; }
+.hai-hospital-art { grid-area: 1 / 1; position: relative; width: 100%; height: 230px; }
+.reveal .hai-hospital-art img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; object-position: center; display: block; margin: 0; border: 0; }
+.hai-hospital figcaption { grid-area: 1 / 1; align-self: end; position: relative; z-index: 1; display: grid; align-items: center; width: 100%; min-height: 166px; text-align: center; }
+.hai-hospital figcaption strong { display: block; color: var(--emr-primary); font-size: 23px; line-height: 1.3; font-weight: 800; letter-spacing: -.02em; }
+.hai-hospital-overview > span { display: block; color: #507493; font-size: 11px; line-height: 1.6; margin-top: 4px; }
+.hai-hospital-overview .hai-interaction-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 17px 8px 0; color: #527b9c; font-size: 10px; line-height: 1.6; visibility: hidden; }
+.hai-interactive .hai-hospital-overview .hai-interaction-hint { visibility: visible; }
+.hai-interaction-hint svg { flex: none; }
+.hai-workflow-deck { position: relative; z-index: 3; box-sizing: border-box; width: 100%; padding: 13px; border: 1px solid #d4e3ef; border-radius: 14px; background: #ffffffed; box-shadow: 0 8px 24px #1a365d08; text-align: left; }
+.hai-workflow-deck[hidden], .hai-workflow-panel[hidden], .hai-hospital-overview[hidden] { display: none !important; }
+.hai-workflow-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; color: #60748c; font-size: 10px; line-height: 1.5; }
+.hai-workflow-reset { display: inline-flex; align-items: center; gap: 5px; border: 0; border-bottom: 1px solid #c4d9e9; padding: 3px 0; background: none; color: #2b6cb0; font: inherit; cursor: pointer; }
+.hai-workflow-reset:focus-visible { outline: 2px solid #2b6cb0; outline-offset: 3px; }
+.reveal .hai-workflow-steps { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.reveal .hai-workflow-step { position: relative; display: flex; align-items: center; gap: 9px; min-height: 27px; box-sizing: border-box; margin: 0; padding: 4px 5px; }
+.hai-step-signal { position: absolute; inset: 0; border: 1px solid #bad8e9; border-radius: 8px; background: #edf6fc; opacity: 0; pointer-events: none; }
+.hai-step-number { position: relative; display: grid; place-items: center; flex: 0 0 21px; height: 21px; border: 1px solid #d9e7f1; border-radius: 50%; background: #f5f9fc; color: #527b9c; font-size: 9px; font-weight: 700; }
+.hai-step-text { position: relative; color: #314c68; font-size: 12px; line-height: 1.5; }
+.hai-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; padding-top: 11px; border-top: 1px solid #dce7f2; flex: none; }
+.reveal .hai-footer p { max-width: 600px; font-size: 10px; line-height: 1.6; color: #60748c; margin: 0; }
+.hai-footer-links { display: flex; align-items: center; gap: 18px; flex: none; }
+.hai-details-link { background: none; border: 0; border-bottom: 1px solid #bdd5eb; padding: 3px 0; font: inherit; color: var(--emr-secondary); font-size: 10px; line-height: 1.5; font-weight: 750; cursor: pointer; }
+.hai-details-link:hover { color: var(--emr-primary); border-color: currentColor; }
+.hai-details-link:focus-visible { outline: 3px solid #3182ce; outline-offset: 4px; }
+body.lang-active-en .hai-slide .lang-en, body.lang-active-ka .hai-slide .lang-ka,
+body.lang-active-en .hai-dialog .lang-en, body.lang-active-ka .hai-dialog .lang-ka { display: inline !important; }
+body.lang-active-ka .hai-slide, body.lang-active-ka .hai-dialog { word-break: normal; hyphens: none; }
+.hai-capability-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 25px; margin: 20px 0; }
+.hai-capability { border-top: 1px solid #dce7f2; padding-top: 13px; }
+.hai-capability h4 { margin: 0 0 6px; color: #1a365d; font-size: 15px; line-height: 1.4; }
+.hai-capability p { margin: 0; color: #465b72; font-size: 13px; line-height: 1.65; }
+.hai-dialog .hpath-study { scroll-margin-top: 150px; }
+.hai-research h4 { font-size: 16px; line-height: 1.5; color: #1a365d; margin: 24px 0 8px; }
+.hai-research .hai-fact-note { font-size: 12px; color: #60748c; }
+.hai-fact-calculation { padding: 13px 15px; border-radius: 10px; background: #eff8f3; color: #217653; font-size: 13px; line-height: 1.7; }
+.hai-fact-calculation strong { font-size: 15px; }
+
+@media (max-width: 768px) {
+  .reveal .hai-slide .slide-inner { padding: 29px 22px 78px !important; }
+  .hai-stage-label { position: static; align-self: flex-start; margin-top: 20px; font-size: 11px; }
+  .reveal .hai-slide .hai-headline, body.lang-active-ka .reveal .hai-slide .hai-headline { font-size: clamp(30px, 5vw, 40px) !important; line-height: 1.25 !important; margin: 18px 0 25px; }
+  .hai-map { grid-template-areas: 'revenue' 'resources' 'time' 'care' 'hospital'; grid-template-columns: 1fr; grid-template-rows: auto; flex: none; gap: 19px; }
+  .hai-connections { display: none; }
+  .reveal .hai-hospital { display: flex; flex-direction: column; align-items: center; margin: 15px 0 0; }
+  .hai-hospital-kicker { position: relative; top: auto; font-size: 11px; }
+  .hai-hospital-art { height: 245px; max-width: 360px; }
+  .hai-hospital figcaption strong { font-size: 26px; }
+  .hai-hospital figcaption { min-height: 0; margin-top: 8px; }
+  .hai-hospital-overview > span { font-size: 13px; }
+  .hai-hospital-overview .hai-interaction-hint { font-size: 12px; }
+  .hai-benefit { --hai-card-radius: 15px; padding: 21px; }
+  .reveal .hai-benefit h3, body.lang-active-ka .reveal .hai-benefit h3 { font-size: 25px !important; line-height: 1.3 !important; margin-bottom: 13px !important; }
+  .reveal .hai-benefit p { font-size: 15px; line-height: 1.65; margin-bottom: 19px; }
+  .hai-department-line { font-size: 12px; padding-top: 14px; }
+  .hai-benefit .hai-workflow-deck { margin-top: 18px; }
+  .hai-workflow-top { font-size: 11px; }
+  .hai-workflow-reset { min-height: 44px; }
+  .hai-step-text { font-size: 13px; }
+  .hai-benefit-indicator { flex-basis: 28px; height: 28px; }
+  .hai-footer { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 18px; }
+  .reveal .hai-footer p { font-size: 12px; line-height: 1.7; }
+  .hai-footer-links { flex-wrap: wrap; gap: 12px 20px; }
+  .hai-details-link { font-size: 14px; min-height: 44px; }
+  .hai-capability-grid { grid-template-columns: 1fr; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hai-interactive .hai-benefit { transition: transform 160ms var(--ease-out); }
+  .hai-interactive:not([data-hai-input="keyboard"]) .hai-benefit:hover { transform: translateY(-2px); }
+  .hai-interactive .hai-benefit:hover::before { opacity: .65; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hai-benefit-indicator { transition: none; }
+  .hai-route-signal, .hai-route-node, .hai-benefit::before { transition-duration: 125ms; }
+}
+@media (max-width: 360px) {
+  .reveal .hai-slide .slide-inner { padding: 27px 16px 78px !important; }
+  .hai-benefit { padding: 20px 17px; }
+  .hai-hospital-art { height: 215px; }
+}
+@media print {
+  .hai-benefit { box-shadow: none; transform: none !important; }
+  .hai-connections, .hai-benefit::before, .hai-benefit-indicator, .hai-interaction-hint, .hai-workflow-deck { display: none !important; }
+  .hai-hospital-overview[hidden] { display: block !important; }
+}

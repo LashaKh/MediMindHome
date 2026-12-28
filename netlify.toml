@@ -144,6 +144,26 @@
     Cache-Control = "no-store, must-revalidate"
     X-Robots-Tag  = "noindex, nofollow"
 
+# ─── Film page (film.html, short link /film) — link only: never cache, never index ───
+[[headers]]
+  for = "/film.html"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+    X-Robots-Tag  = "noindex, nofollow"
+
+[[headers]]
+  for = "/film"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+    X-Robots-Tag  = "noindex, nofollow"
+
+# Its files carry a version in the name, so a new film gets a new name.
+[[headers]]
+  for = "/film-assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    X-Robots-Tag  = "noindex, nofollow"
+
 # ─── Innova hospital deck (innova.html, short link /innova) — never cache, never index ───
 [[headers]]
   for = "/innova.html"

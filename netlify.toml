@@ -184,6 +184,26 @@
     Cache-Control = "public, max-age=300, must-revalidate"
     X-Robots-Tag  = "noindex, nofollow"
 
+# ─── Tbilisi Heart Center deck (heart-center.html, short link /heart-center) — never cache, never index ───
+[[headers]]
+  for = "/heart-center.html"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+    X-Robots-Tag  = "noindex, nofollow"
+
+[[headers]]
+  for = "/heart-center"
+  [headers.values]
+    Cache-Control = "no-store, must-revalidate"
+    X-Robots-Tag  = "noindex, nofollow"
+
+# Its own files: short cache, because names are reused when a slide changes.
+[[headers]]
+  for = "/heart-center-assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+    X-Robots-Tag  = "noindex, nofollow"
+
 # ─── Long-version deck (long.html) — open link, never cache, never index ───
 [[headers]]
   for = "/long.html"

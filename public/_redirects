@@ -6,6 +6,8 @@
 /fonts/*                  /fonts/:splat           200
 /innova.html              /innova.html            200
 /innova                   /innova.html            200
+/heart-center.html        /heart-center.html      200
+/heart-center             /heart-center.html      200
 /film.html                /film.html              200
 /film                     /film.html              200
 /partner.html             /partner.html           200

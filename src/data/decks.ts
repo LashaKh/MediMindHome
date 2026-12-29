@@ -99,6 +99,13 @@ export const DECKS: Deck[] = [
     gate: "medimind",
   },
   {
+    id: "heart-center",
+    label: "Tbilisi Heart Center",
+    blurb: "Hospital deck made for Tbilisi Heart Center, 19 slides, EN / KA",
+    path: "/heart-center",
+    gate: "medimind",
+  },
+  {
     id: "healthycore",
     label: "Healthycore",
     blurb: "Partner proposal",

@@ -4,19 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#070d1a" />
+    <meta name="theme-color" content="#050b18" />
     <title>MediMind: წარმოიდგინეთ კლინიკა შეცდომების გარეშე</title>
     <meta name="description" content="პროაქტიული AI ოპერაციული სისტემა კლინიკებისთვის." />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/NotoSansGeorgian-georgian.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/film-assets/v3/poster.webp" as="image" type="image/webp" />
     <meta property="og:type" content="video.other" />
     <meta property="og:url" content="https://medimind.md/film" />
     <meta property="og:site_name" content="MediMind" />
     <meta property="og:locale" content="ka_GE" />
     <meta property="og:title" content="წარმოიდგინეთ კლინიკა შეცდომების გარეშე" />
     <meta property="og:description" content="პროაქტიული AI ოპერაციული სისტემა კლინიკებისთვის." />
-    <meta property="og:image" content="https://medimind.md/film-assets/share-1.jpg" />
+    <meta property="og:image" content="https://medimind.md/film-assets/share-2.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -24,30 +25,294 @@
     <style>
       @font-face { font-family: 'Noto Sans Georgian'; src: url('/fonts/NotoSansGeorgian-georgian.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2D, U+2E31; }
       @font-face { font-family: 'Inter'; src: url('/fonts/Inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-      * { box-sizing: border-box; margin: 0; }
-      body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(20px, 3vh, 36px); padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); background: radial-gradient(120% 90% at 50% 0%, #12284a 0%, #0a1426 48%, #070d1a 100%); color: #fff; font-family: 'Noto Sans Georgian', 'Inter', system-ui, sans-serif; }
-      main { width: min(100%, 1280px, calc((100svh - 190px) * 16 / 9)); min-width: min(100%, 320px); }
-      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #070d1a; border-radius: 14px; box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(190, 227, 248, .14); }
-      h1 { font-size: clamp(20px, 2.4vw, 32px); font-weight: 600; line-height: 1.35; text-align: center; text-wrap: balance; }
-      footer { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 16px; }
-      a { color: #bee3f8; text-decoration: none; } a:hover { text-decoration: underline; } a:focus-visible { outline: 2px solid #bee3f8; outline-offset: 4px; border-radius: 4px; }
-      small { font: 400 12px/1.4 'Inter', system-ui, sans-serif; color: rgba(190, 227, 248, .62); } small a { color: inherit; text-decoration: underline; }
-      @media (max-height: 500px) { body { justify-content: flex-start; } h1 { display: none; } main { width: min(100%, calc((100svh - 40px) * 16 / 9)); } }
-      @media (max-width: 640px) { body { padding-inline: 0; } video { border-radius: 0; } h1, footer { padding-inline: 20px; } }
+
+      /* The page is one night: it opens in the city of the film and ends in its morning. */
+      :root {
+        --night: #050b18; --dusk: #0a1730; --slab: #2f4a7d; --ice: #bee3f8; --mist: #a9bdd8;
+        --paper: #f8eddd; --ink: #14284a; --ink-soft: #46536b; --brand: #1a365d;
+        --gutter: clamp(20px, 5.5vw, 88px); --wide: 1360px;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { background: var(--night); -webkit-text-size-adjust: 100%; }
+      body { background: var(--night); color: #fff; font: 400 18px/1.65 'Noto Sans Georgian', 'Inter', system-ui, sans-serif; overflow-x: clip; }
+      img, video { display: block; width: 100%; height: auto; }
+      a { color: inherit; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+      :focus-visible { outline: 3px solid var(--ice); outline-offset: 4px; border-radius: 6px; }
+      .wrap { width: 100%; max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+
+      /* Title voice of the film: a light line, then a heavy one in capitals */
+      .title { font-weight: 300; font-size: clamp(21px, 2.3vw, 34px); line-height: 1.3; text-wrap: balance; }
+      .title b { display: block; font-weight: 800; font-size: 1.85em; line-height: 1.16; text-transform: uppercase; margin-top: .12em; }
+
+      /* 1. Premiere */
+      .premiere { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+      .city { position: absolute; inset: 0; z-index: -2; background: url('/film-assets/v3/city-night.webp') center 62% / cover no-repeat; transition: opacity 1.2s ease; }
+      .city::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 11, 24, .6) 0%, rgba(5, 11, 24, .3) 40%, rgba(5, 11, 24, .3) 72%, var(--night) 100%); }
+      .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: clamp(16px, 2.6vh, 26px) 0; }
+      .logo { display: inline-flex; align-items: center; text-decoration: none; --s: 36px; gap: calc(var(--s) * .28); }
+      .logo svg { width: calc(var(--s) * .88 * 1.3); height: calc(var(--s) * .88 * 1.3); flex: none; }
+      .logo span { font: 700 calc(var(--s) * .88)/1 'Inter', system-ui, sans-serif; letter-spacing: -.02em; }
+      .top p { font-size: 16px; color: var(--mist); }
+      .premiere .title { position: relative; z-index: 1; text-align: center; padding-block: clamp(10px, 1.8vh, 20px) clamp(16px, 2.6vh, 28px); text-shadow: 0 2px 24px rgba(5, 11, 24, .8); font-size: clamp(18px, min(2vw, 3.1vh), 33px); }
+
+      .screen { --w: min(100% - 2 * var(--gutter), 1320px, (100svh - 306px) * 16 / 9); position: relative; width: var(--w); min-width: min(100% - 2 * var(--gutter), 560px); margin-inline: auto; }
+      .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(190, 227, 248, .5), 0 0 70px 26px rgba(5, 11, 24, .78), 0 0 150px 30px rgba(74, 130, 210, .34); }
+      .frame video { height: 100%; object-fit: contain; }
+      .mirror { position: absolute; inset: calc(100% + 3px) 0 auto; aspect-ratio: 16 / 9; background: url('/film-assets/v3/poster.webp') center / cover; transform: scaleY(-1); filter: blur(7px) saturate(1.1); opacity: .42; -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 14%); mask-image: linear-gradient(0deg, #000 0%, transparent 14%); transition: opacity 1.2s ease; pointer-events: none; z-index: -1; }
+
+      .cover { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: url('/film-assets/v3/poster.webp') center / cover; transition: opacity .5s ease, visibility .5s; }
+      .cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(5, 11, 24, .5) 0, rgba(5, 11, 24, .2) 20%, transparent 34%), linear-gradient(0deg, rgba(5, 11, 24, .75), transparent 30%); }
+      .cover:focus-visible { outline-offset: -6px; }
+      .play { position: absolute; left: 50%; top: 50%; width: clamp(66px, 7.2vw, 100px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: var(--brand); display: grid; place-items: center; box-shadow: 0 10px 50px rgba(5, 11, 24, .6); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+      .play svg { width: 36%; margin-left: 8%; }
+      .ring { position: absolute; left: 50%; top: 50%; width: clamp(66px, 7.2vw, 100px); aspect-ratio: 1; border-radius: 50%; border: 2px solid #dff1fd; transform: translate(-50%, -50%) scale(var(--k)); opacity: var(--o); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+      .cover:hover .play { transform: translate(-50%, -50%) scale(1.06); }
+      .cover:hover .ring { transform: translate(-50%, -50%) scale(calc(var(--k) * 1.08)); }
+      .cover .label { position: absolute; inset: auto 0 clamp(12px, 5.5%, 36px); display: flex; justify-content: center; align-items: baseline; gap: .7em; font-size: clamp(16px, 1.5vw, 21px); font-weight: 600; }
+      .cover .label i { font: 500 1em 'Inter', sans-serif; color: var(--ice); font-variant-numeric: tabular-nums; }
+      .started .cover { opacity: 0; visibility: hidden; }
+
+      .chapters { list-style: none; display: flex; gap: 4px; margin: 18px auto 0; width: var(--w); min-width: min(100% - 2 * var(--gutter), 560px); }
+      .chapters { --w: min(100% - 2 * var(--gutter), 1320px, (100svh - 306px) * 16 / 9); padding-bottom: 26px; }
+      .chapters li { flex: 1 1 0; }
+      .chapters button { width: 100%; height: 100%; text-align: left; padding: 12px 10px 8px 0; position: relative; font-size: 16px; line-height: 1.35; color: #dbe7f6; text-shadow: 0 1px 10px var(--night), 0 0 3px var(--night); }
+      .chapters button::before, .chapters button::after { content: ''; position: absolute; left: 0; top: 0; height: 3px; width: 100%; border-radius: 2px; background: rgba(190, 227, 248, .34); transition: background .25s; }
+      .chapters button::after { background: #fff; transform-origin: left; transform: scaleX(var(--p, 0)); }
+      .chapters button:hover::before { background: var(--ice); }
+      .chapters time { font: 500 14px/1 'Inter', sans-serif; color: var(--ice); display: block; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+
+      .top, .premiere .title { transition: opacity .9s ease; }
+      .playing .city { opacity: .1; } .playing .mirror { opacity: .1; }
+      .playing .top, .playing .premiere .title { opacity: .22; }
+      .playing .top:focus-within { opacity: 1; }
+
+      /* 2. Three things */
+      .three { padding-top: clamp(56px, 9vh, 110px); }
+      .three > .wrap > .title { position: relative; z-index: 2; margin-bottom: clamp(-70px, -7vh, -40px); }
+      .point h3 { font-weight: 800; font-size: clamp(27px, 3.1vw, 46px); line-height: 1.22; text-wrap: balance; }
+      .point p { margin-top: 18px; font-size: clamp(18px, 1.4vw, 21px); color: #cfdcee; max-width: 27em; }
+      .wide { position: relative; isolation: isolate; }
+      .wide img { height: clamp(520px, 84vh, 860px); object-fit: cover; }
+      .wide .wrap { position: absolute; inset: 0; display: flex; align-items: center; }
+      .wide .wrap > div { max-width: min(39%, 540px); }
+      .wide::after { content: ''; position: absolute; inset: 0; z-index: -0; pointer-events: none; background: linear-gradient(180deg, var(--night) 0, transparent 22%, transparent 78%, var(--night) 100%); }
+      .wide.shift img { object-position: 50% 0; }
+      .wide.shift::after { background: linear-gradient(180deg, var(--night) 0, transparent 4%, transparent 78%, var(--night) 100%); }
+      .wide.shift::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 11, 24, .82) 0, rgba(5, 11, 24, .62) 34%, transparent 56%); }
+      .wide .wrap { z-index: 1; }
+      .ward { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: clamp(32px, 5vw, 84px); padding-block: clamp(40px, 9vh, 110px); }
+      .ward img { aspect-ratio: 1030 / 770; object-fit: cover; border-radius: 6px; box-shadow: 0 0 110px rgba(80, 150, 235, .3); }
+      .ward > div { padding-bottom: 8%; }
+
+      /* 3. One house */
+      .house { padding-block: clamp(56px, 9vh, 120px) clamp(72px, 11vh, 140px); }
+      .house .title { margin-bottom: clamp(32px, 5vh, 56px); }
+      .rooms { list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; padding: 12px; background: linear-gradient(180deg, #38558d, #22386a); border-radius: 4px; box-shadow: 0 0 140px rgba(243, 201, 139, .13), 0 50px 90px rgba(0, 0, 0, .5); }
+      .rooms li { grid-column: span 3; position: relative; overflow: hidden; background: #0a1226; display: flex; flex-direction: column; }
+      .rooms li.third { grid-column: span 4; }
+      .rooms img { aspect-ratio: 1.4; object-fit: cover; }
+      .rooms .third img { aspect-ratio: 1.62; object-position: 50% 100%; }
+      .rooms span { flex: 1; padding: 13px 16px 15px; font-weight: 700; font-size: clamp(17px, 1.45vw, 21px); line-height: 1.3; background: #0c1a36; }
+      .js .rooms img { filter: brightness(.16) saturate(.5); transition: filter .9s ease; transition-delay: calc(var(--i) * 170ms); }
+      .js .rooms.lit img { filter: none; }
+      .fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(32px, 5vw, 84px); margin-top: clamp(30px, 5vh, 52px); font-size: clamp(18px, 1.4vw, 21px); color: #dbe7f6; }
+      .fit p { max-width: 30em; }
+
+      /* 4. The meeting: morning light */
+      .meeting { background: var(--paper); color: var(--ink); padding-bottom: clamp(64px, 10vh, 120px); }
+      .meeting::before { content: ''; display: block; height: clamp(230px, 42vh, 400px); margin-bottom: clamp(24px, 5vh, 56px); background: linear-gradient(180deg, var(--night) 0, #14213f 22%, #4b4766 46%, #a97f7d 66%, #e3bd98 83%, var(--paper) 100%); }
+      .meeting .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 100px); align-items: start; }
+      .meeting ol { list-style: none; counter-reset: s; }
+      .meeting li { counter-increment: s; display: grid; grid-template-columns: 1.7em 1fr; column-gap: 12px; padding-block: 28px; border-top: 1px solid rgba(20, 40, 74, .24); }
+      .meeting li:first-child { border-top: 0; padding-top: 0; }
+      .meeting li::before { content: counter(s); font: 300 clamp(40px, 4vw, 60px)/1 'Inter', sans-serif; color: #96562b; grid-row: span 2; font-size: clamp(34px, 3.4vw, 50px); width: 1em; }
+      .meeting h3 { font-size: clamp(21px, 1.9vw, 28px); font-weight: 700; line-height: 1.35; }
+      .meeting li p { margin-top: 6px; color: var(--ink-soft); font-size: clamp(18px, 1.3vw, 20px); max-width: 30em; }
+
+      /* 5. Close */
+      .close { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); }
+      .close > img { height: clamp(560px, 92vh, 940px); object-fit: cover; object-position: 50% 62%; width: 122%; max-width: none; margin-left: -22%; }
+      .close::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--paper) 0, rgba(248, 237, 221, 0) 24%), linear-gradient(270deg, rgba(255, 243, 224, .94) 0, rgba(255, 240, 216, .84) 32%, rgba(255, 238, 212, 0) 50%); }
+      .close .wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; }
+      .close .wrap > div { width: min(39%, 560px); }
+      .close p { text-wrap: balance; margin-top: 16px; font-size: clamp(19px, 1.6vw, 24px); }
+      .cta { display: inline-flex; flex-direction: column; margin-top: 32px; padding: 17px 34px 18px; border-radius: 6px; background: var(--brand); color: #fff; font-weight: 700; font-size: 20px; line-height: 1.4; text-decoration: none; box-shadow: 0 16px 40px rgba(26, 54, 93, .28); transition: background .2s, transform .2s; }
+      .cta:hover { background: #2b6cb0; transform: translateY(-2px); }
+      .cta span { font: 500 16px/1.4 'Inter', sans-serif; color: var(--ice); }
+      .meeting :focus-visible, .close :focus-visible { outline-color: #2b6cb0; }
+
+      footer { background: var(--night); color: var(--mist); }
+      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 32px; padding-block: 26px max(26px, env(safe-area-inset-bottom)); font: 400 14px/1.5 'Inter', sans-serif; }
+      footer a { text-underline-offset: 3px; }
+
+      @media (max-width: 760px) {
+        body { font-size: 17px; }
+        .top p { display: none; }
+        .logo { --s: 32px; }
+        .premiere .title { font-size: 19px; padding-block: clamp(22px, 5vh, 46px) clamp(20px, 3.4vh, 30px); }
+        .premiere .title b { font-size: 1.62em; }
+        .city { background-size: auto 100%; background-position: 78% 0; }
+        .city::after { background: linear-gradient(180deg, rgba(5, 11, 24, .45) 0, rgba(5, 11, 24, .3) 30%, rgba(5, 11, 24, .82) 58%, var(--night) 100%); } .mirror { opacity: .3; }
+        .screen { width: 100%; min-width: 0; } .frame { border-radius: 0; }
+        .chapters { width: 100%; min-width: 0; display: block; margin-top: 14px; padding: 0 20px 18px; }
+        .chapters button { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 8px 0; font-size: 17px; border-bottom: 1px solid rgba(190, 227, 248, .2); }
+        .chapters button::before { display: none; } .chapters button::after { top: auto; bottom: -1px; height: 2px; }
+        .chapters time { margin: 0; width: 2.6em; }
+        .three { padding-top: 28px; } .three > .wrap > .title { margin-bottom: -18px; }
+        .wide img { height: auto; aspect-ratio: 1 / 1; }
+        .wide .wrap { position: relative; } .wide .wrap > div { max-width: none; margin-top: -26px; }
+        .wide.tired img { object-position: 78% 50%; } .wide.shift img { object-position: 84% 50%; }
+        .wide.shift::before { display: none; }
+        .wide::after { inset: 0 0 auto; height: 0; padding-bottom: 100%; background: linear-gradient(180deg, var(--night) 0, transparent 20%, transparent 68%, var(--night) 100%); }
+        .ward { grid-template-columns: minmax(0, 1fr); padding-block: 64px 40px; gap: 26px; } .ward img { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); max-width: none; border-radius: 0; } .ward > div { padding: 0; }
+        .rooms { gap: 7px; padding: 7px; margin-inline: -8px; }
+        .rooms li, .rooms li.third { grid-column: span 6; } .rooms li.full { grid-column: 1 / -1; }
+        .rooms .third img { aspect-ratio: 1.4; } .rooms .full img { aspect-ratio: 1.75; object-position: 50% 80%; }
+        .rooms span { padding: 10px 11px 12px; font-size: 16px; }
+        .fit { grid-template-columns: minmax(0, 1fr); }
+        .meeting .wrap { grid-template-columns: minmax(0, 1fr); }
+        .close { display: flex; flex-direction: column-reverse; } .close > img { width: 100%; margin: 0; height: auto; aspect-ratio: 5 / 6; object-position: 27% 50%; }
+        .close::before { display: none; } .close .wrap { position: static; padding-bottom: 36px; } .close .wrap > div { width: 100%; }
+        .cta { display: flex; align-items: center; padding-inline: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
-    <h1>წარმოიდგინეთ კლინიკა შეცდომების გარეშე</h1>
+    <script>document.documentElement.classList.add('js');</script>
+
+    <section class="premiere">
+      <div class="city" aria-hidden="true"></div>
+      <header class="top wrap">
+        <a class="logo" href="https://medimind.md/" aria-label="MediMind">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" fill="none" stroke="#fff" stroke-width="4" opacity=".92" /><g fill="#fff"><rect x="37" y="37" width="11" height="11" rx="2.5" /><rect x="52" y="37" width="11" height="11" rx="2.5" /><rect x="37" y="52" width="11" height="11" rx="2.5" /><rect x="52" y="52" width="11" height="11" rx="2.5" /></g></svg>
+          <span>MediMind</span>
+        </a>
+        <p>პროაქტიული AI ოპერაციული სისტემა კლინიკებისთვის</p>
+      </header>
+      <h1 class="title wrap">წარმოიდგინეთ კლინიკა <b>შეცდომების გარეშე</b></h1>
+      <div class="screen">
+        <div class="mirror" aria-hidden="true"></div>
+        <div class="frame">
+          <video id="film" playsinline preload="none" aria-label="MediMind-ის ფილმი">
+            <source src="/film-assets/night-hospital-6-720.mp4" type="video/mp4" media="(max-width: 960px)" />
+            <source src="/film-assets/night-hospital-6-1080.mp4" type="video/mp4" />
+          </video>
+          <button class="cover" type="button" id="cover">
+            <span class="ring" style="--k:1.32;--o:.75"></span><span class="ring" style="--k:1.66;--o:.48"></span><span class="ring" style="--k:2.02;--o:.28"></span><span class="ring" style="--k:2.4;--o:.15"></span>
+            <span class="play"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 2.6v22.8a1.6 1.6 0 0 0 2.4 1.4l18.4-11.4a1.6 1.6 0 0 0 0-2.8L4.4 1.2A1.6 1.6 0 0 0 2 2.6Z" fill="currentColor" /></svg></span>
+            <span class="label">ვიდეოს ნახვა <i>2:21</i></span>
+          </button>
+        </div>
+      </div>
+      <!-- Chapter times are seconds of the film file. Check them again whenever the film file changes. -->
+      <ol class="chapters" aria-label="ფილმის თავები">
+        <li><button type="button" data-t="0"><time>0:00</time>შეცდომის ფასი</button></li>
+        <li><button type="button" data-t="45.8"><time>0:46</time>ერთი სისტემა</button></li>
+        <li><button type="button" data-t="69"><time>1:09</time>რუტინა AI-ს საქმეა</button></li>
+        <li><button type="button" data-t="81.6"><time>1:22</time>კლინიკის AI ტვინი</button></li>
+        <li><button type="button" data-t="106"><time>1:46</time>სრული კონტროლი</button></li>
+      </ol>
+    </section>
+
     <main>
-      <video controls playsinline preload="metadata" poster="/film-assets/poster-1.jpg" aria-label="MediMind-ის ფილმი">
-        <source src="/film-assets/night-hospital-5b-720.mp4" type="video/mp4" media="(max-width: 960px)" />
-        <source src="/film-assets/night-hospital-5b-1080.mp4" type="video/mp4" />
-      </video>
+      <section class="three">
+        <div class="wrap"><h2 class="title">ვიდეოდან <b>სამი მთავარი პრინციპი</b></h2></div>
+        <article class="point wide tired">
+          <img src="/film-assets/v2/night-shift.webp" width="1920" height="1080" loading="lazy" alt="ღამის მორიგეობაზე ჩაძინებული ექიმი, მის გვერდით ეკრანზე სისტემა პაციენტების მაჩვენებლებს ამოწმებს" />
+          <div class="wrap"><div><h3>AI შეუსვენებლად ამოწმებს</h3><p>ადამიანი შეიძლება დაიღალოს და რამე გამორჩეს. MediMind კი ამოწმებს და გაფრთხილებთ.</p></div></div>
+        </article>
+        <article class="point wrap ward">
+          <img src="/film-assets/v2/ward.webp" width="1030" height="770" loading="lazy" alt="ექიმი და ექთანი პაციენტის საწოლთან" />
+          <div><h3>ბოლო სიტყვა ყოველთვის ექიმისაა</h3><p>AI თქვენ მიერ დადგენილ ფარგლებში მუშაობს და გუნდს ეხმარება. გადაწყვეტილებას მკურნალობის შესახებ ექიმი იღებს.</p></div>
+        </article>
+        <article class="point wide shift">
+          <img src="/film-assets/v3/hospital.webp" width="1920" height="1080" loading="lazy" alt="განათებული კლინიკა ღამის ქალაქში" />
+          <div class="wrap"><div><h3>მთელი კლინიკა ხელისგულზე</h3><p>ნებისმიერ მომენტში ხედავთ, რა ხდება თქვენს კლინიკაში.</p></div></div>
+        </article>
+      </section>
+
+      <section class="house wrap">
+        <h2 class="title">თქვენი ყველა პროგრამის ნაცვლად <b>ერთი სისტემა</b></h2>
+        <ul class="rooms" id="rooms">
+          <li style="--i:0"><img src="/film-assets/v2/room-record.webp" width="720" height="514" loading="lazy" alt="" /><span>სამედიცინო ბარათი</span></li>
+          <li style="--i:3"><img src="/film-assets/v2/room-lab.webp" width="720" height="514" loading="lazy" alt="" /><span>ლაბორატორია</span></li>
+          <li style="--i:1"><img src="/film-assets/v2/room-radiology.webp" width="720" height="514" loading="lazy" alt="" /><span>რადიოლოგია</span></li>
+          <li style="--i:5"><img src="/film-assets/v2/room-surgery.webp" width="720" height="514" loading="lazy" alt="" /><span>საოპერაციო</span></li>
+          <li class="third" style="--i:4"><img src="/film-assets/v2/room-pharmacy.webp" width="720" height="514" loading="lazy" alt="" /><span>აფთიაქი</span></li>
+          <li class="third" style="--i:2"><img src="/film-assets/v2/room-finance.webp" width="720" height="514" loading="lazy" alt="" /><span>ფინანსები</span></li>
+          <li class="third full" style="--i:6"><img src="/film-assets/v2/room-staff.webp" width="720" height="514" loading="lazy" alt="" /><span>კადრები და ხელფასები</span></li>
+        </ul>
+        <div class="fit">
+          <p>დაპროექტებულია 25 კლინიკის ქსელის რეალური საჭიროებების მიხედვით.</p>
+          <p>მორგებულია საქართველოს კანონებზე, ფორმებსა და დაზღვევაზე.</p>
+        </div>
+      </section>
+
+      <section class="meeting">
+        <div class="wrap">
+          <h2 class="title">როგორ წარიმართება <b>პირველი შეხვედრა</b></h2>
+          <ol>
+            <li><h3>სისტემას რეალურ რეჟიმში გაჩვენებთ</h3><p>ნახავთ, როგორ მუშაობს ის ყოველდღიურ პრაქტიკაში.</p></li>
+            <li><h3>თქვენს საჭიროებებს ერთად განვიხილავთ</h3><p>მოგისმენთ, რა არის მნიშვნელოვანი სწორედ თქვენი კლინიკისთვის.</p></li>
+            <li><h3>შემდეგ ნაბიჯს თქვენ ირჩევთ</h3><p>გავაგრძელოთ თუ არა, თქვენი გადასაწყვეტია.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="close">
+        <img src="/film-assets/v2/morning.webp" width="1920" height="1080" loading="lazy" alt="ოჯახი დილის ქალაქში ქუჩას კვეთს" />
+        <div class="wrap"><div>
+          <h2 class="title">მედიცინაში <b>ახალი ეპოქა იწყება</b></h2>
+          <p>იყავით ერთ-ერთი პირველი მსოფლიოში.</p>
+          <a class="cta" href="mailto:team@medimind.md?subject=%E1%83%9E%E1%83%98%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98%20%E1%83%A8%E1%83%94%E1%83%AE%E1%83%95%E1%83%94%E1%83%93%E1%83%A0%E1%83%90">შეხვედრის დანიშვნა <span>team@medimind.md</span></a>
+        </div></div>
+      </section>
     </main>
-    <footer>
+
+    <footer><div class="wrap">
       <a href="https://medimind.md/">medimind.md</a>
-      <!-- Remove this line once the inaudio.org plan is active: without a plan the credit must stand next to the film. -->
-      <small>Music: "Humanity" by Cold Cinema, <a href="https://inaudio.org" rel="noopener">inaudio.org</a></small>
-    </footer>
+      <!-- Remove this line once the inaudio.org plan is active: without a plan the credit must stay on the page. -->
+      <small style="font-size:inherit">Music: "Humanity" by Cold Cinema, <a href="https://inaudio.org" rel="noopener">inaudio.org</a></small>
+    </div></footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement, film = document.getElementById('film'), cover = document.getElementById('cover');
+        var chapters = [].slice.call(document.querySelectorAll('.chapters button'));
+        var starts = chapters.map(function (b) { return +b.dataset.t; });
+        var LENGTH = 141;
+
+        function play(at) {
+          root.classList.add('started');
+          film.controls = true;
+          if (at != null) {
+            if (film.readyState) film.currentTime = at;
+            else film.addEventListener('loadedmetadata', function () { film.currentTime = at; }, { once: true });
+          }
+          var p = film.play();
+          if (p) p.catch(function () { /* the browser refused to start: native controls are already on screen */ });
+        }
+        cover.addEventListener('click', function () { play(); film.focus({ preventScroll: true }); });
+        chapters.forEach(function (b, i) { b.addEventListener('click', function () { play(starts[i]); }); });
+
+        film.addEventListener('play', function () { root.classList.add('playing'); });
+        film.addEventListener('pause', function () { root.classList.remove('playing'); });
+        film.addEventListener('ended', function () { root.classList.remove('playing', 'started'); film.controls = false; film.currentTime = 0; });
+        film.addEventListener('timeupdate', function () {
+          var t = film.currentTime;
+          chapters.forEach(function (b, i) {
+            var end = starts[i + 1] || film.duration || LENGTH, on = t >= starts[i] && t < end;
+            b.style.setProperty('--p', Math.max(0, Math.min(1, (t - starts[i]) / (end - starts[i]))));
+            if (on && !film.paused) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+          });
+        });
+
+        var rooms = document.getElementById('rooms');
+        if (!('IntersectionObserver' in window)) { rooms.classList.add('lit'); return; }
+        new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { rooms.classList.add('lit'); o.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' }).observe(rooms);
+      })();
+    </script>
   </body>
 </html>

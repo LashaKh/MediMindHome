@@ -177,6 +177,9 @@
         .cta { display: flex; align-items: center; padding-inline: 16px; }
       }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
+      .close .book-title { margin: 28px 0 0; font-weight: 700; }
+      .book { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+      .book .cta { margin-top: 0; flex: 1 1 auto; align-items: center; padding-inline: 16px; white-space: nowrap; }
     </style>
   </head>
   <body>
@@ -266,7 +269,11 @@
         <div class="wrap"><div>
           <h2 class="title">მედიცინაში <b>ახალი ეპოქა იწყება</b></h2>
           <p>იყავით ერთ-ერთი პირველი მსოფლიოში.</p>
-          <a class="cta" href="mailto:team@medimind.md?subject=%E1%83%9E%E1%83%98%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98%20%E1%83%A8%E1%83%94%E1%83%AE%E1%83%95%E1%83%94%E1%83%93%E1%83%A0%E1%83%90">შეხვედრის დანიშვნა <span>team@medimind.md</span></a>
+          <p class="book-title" id="book">შეხვედრის დანიშვნა</p>
+          <div class="book" role="group" aria-labelledby="book">
+            <a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3DR0G5PzP2hCinjhDwYxwKvE3blkrbwG5ASbV0dakDFmhAPPDrRq0i8ewOyIxLpOl6h3aGmu1Q?gv=true" target="_blank" rel="noopener">თქვენს კლინიკაში <span>30 წუთი</span></a>
+            <a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2M4RSXiar9ebXVFgL_T2WFZUTF5Apvdiw2k4McRCw-5fDMNQP4e90kw6IrY4-AhvO72WCPYDWA?gv=true" target="_blank" rel="noopener">ვიდეოზარი <span>30 წუთი</span></a>
+          </div>
         </div></div>
       </section>
     </main>
